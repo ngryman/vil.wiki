@@ -101,6 +101,7 @@ Hoisting can also create **symbols variants** which allow to hoist properties wi
 posts:
   symbols:
     post:
+      type: rect
       y: 0
       width: 300
       height: 300
