@@ -37,11 +37,11 @@ In `vil` a layout is simply a tree of elements. *Layers* are a special kind of e
 
 ## Composition
 
-## Hoisting
+## Deduplication
 
 On of the main goal of `vil` is to be able to `dedup` **elements**, **styles** and **layouts** for further processing as code generation or conversion for example.
 
-`vil` uses **hoisting** for that. Hoisting regroup common properties higher in the layout tree and **reference** them. Those groups of properties are called **symbols**.
+`dedup` regroups common properties higher in the layout tree by **hoisting** them. It then uses **references** to link those properties definitions to the usage. Those groups of properties are called **symbols**.
 
 Let's take the following example:
 
@@ -71,7 +71,7 @@ layout:
       background: red
 ```
 
-Hoisting creates a special property **symbols** that regroup common properties. **Symbols** are elements that can be referenced elsewhere down in the tree:
+`dedup` creates a special property **symbols** that regroup common properties. **Symbols** are elements that can be referenced elsewhere down in the tree:
 
 ```yaml
 posts:
@@ -95,7 +95,7 @@ posts:
 
 ### Variants
 
-Hoisting can also create **symbols variants** which allow to hoist properties with different values and create variants of the symbols:
+`dedup` can also create **symbols variants** which allow to hoist properties with different values and create variants of the symbols:
 
 ```yaml
 posts:
@@ -123,11 +123,11 @@ posts:
 
 ### Eligible properties
 
-Hoisting can happen for a group of eligible properties that the user specifies. Other properties are then discarded.
+`dedup` can happen for a group of eligible properties that the user specifies. Other properties are then discarded.
 
 ### Values
 
-Hoisting can happen on values too. In this case, a property is created with the plural type name of the value, which is then referenced.
+`dedup` can happen on values too. In this case, a property is created with the plural type name of the value, which is then referenced.
 
 ```yaml
 layout:
