@@ -112,11 +112,11 @@ posts:
         red:
           background: red
   children:
-    post/blue:
+    post.blue:
       x: 0
-    post/white:
+    post.white:
       x: 300
-    post/red:
+    post.red:
       x: 600
 ```
 
