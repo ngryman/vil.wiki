@@ -10,19 +10,24 @@ A design is typically made of shapes. Those shapes have common properties such a
 
 In `vil` they are called **elements** with the following properties:
 
-| Name     | Description                                 |
-| :------- | ------------------------------------------- |
-| `x`      | The `x` coordinate in `px` of the element.  |
-| `y`      | The `y` coordinate in `px` of the element.  |
-| `width`  | The width in `px` of the element.           |
-| `height` | The height in `px` of the element.          |
-| `path`   | `svg` path of the element.                  |
+| Name     | Description                                        |
+| :------- | :------------------------------------------------- |
+| `x`      | The `x` coordinate in `px` of the element.         |
+| `y`      | The `y` coordinate in `px` of the element.         |
+| `width`  | The width in `px` of the element.                  |
+| `height` | The height in `px` of the element.                 |
+| `path`   | An array of points or a `svg` path of the element. |
 
 ## Styles
 
 A design also define styles to shapes, such as border, fills, text color, etc...
 
-In `vil` styles are associated with an element.
+In `vil` styles are properties for an elements:
+
+| Name      | Description                                  |
+| :-------- | :------------------------------------------- |
+| `borders` | An array of borders or `css` borders.        |
+| `fills`   | An array of background or `css` backgrounds. |
 
 ## Layouts
 
