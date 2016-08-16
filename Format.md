@@ -127,3 +127,15 @@ Scopes can be defined in order to limit hoisting to a given *element*.
 ## Flattening
 
 `vil` allows to flatten a hierarchy of elements into one. It can be useful for `svg`s or to merge several elements into one.
+
+## Containment detection
+
+Sometimes elements are visually contained in a parent element, but it's not reflected in the hierarchy. **Containment detection** allows to shake the tree to visual containment is reflected into the hierarchy.
+
+## Positioning
+
+By default all elements are positioned absolutely to the root element. Positioning can be altered in 2 ways: **relative positioning** and **flow positioning**.
+
+Relative positioning simply translates the coordinates of a group of elements relatively to their parent's coordinates.
+
+Flow positioning Tries to remove completely **x** and **y** coordinates and mimic the browser. If **fluid** is specified, the **width** will be expressed in percentage of the container's width.
