@@ -8,7 +8,15 @@ The main goal of `vil` is to define designs in an easily manipulable way for too
 
 A design is typically made of shapes. Those shapes have common properties such as path and size. 
 
-In `vil` they are called **elements**.
+In `vil` they are called **elements** with the following properties:
+
+| Name     | Description                                 |
+| :------- | ------------------------------------------- |
+| `x`      | The `x` coordinate in `px` of the element.  |
+| `y`      | The `y` coordinate in `px` of the element.  |
+| `width`  | The width in `px` of the element.           |
+| `height` | The height in `px` of the element.          |
+| `path`   | `svg` path of the element.                  |
 
 ## Styles
 
