@@ -48,19 +48,22 @@ Let's take the following example:
 ```yaml
 layout:
   children:
-    - id: post
+    - name: post
+      type: rect
       x: 0
       y: 0
       width: 300
       height: 300
       background: blue
-    - id: post
+    - name: post
+      type: rect
       x: 300
       y: 0
       width: 300
       height: 300
       background: white
-    - id: post
+    - name: post
+      type: rect
       x: 600
       y: 0
       width: 300
@@ -74,17 +77,18 @@ Hoisting creates a special property **symbols** that regroup common properties. 
 posts:
   symbols:
     post:
+      type: rect
       y: 0
       width: 300
       height: 300
   children:
-    - ref: post
+    - type: .post
       x: 0
       background: blue
-    - ref: post
+    - type: .post
       x: 300
       background: white
-    - ref: post
+    - type: .post
       x: 600
       background: red
 ```
@@ -108,17 +112,48 @@ posts:
         red:
           background: red
   children:
-    - ref: post:blue
+    - type: .post.blue
       x: 0
-    - ref: post:white
+    - type: .post.white
       x: 300
-    - ref: post:red
+    - type: .post.red
       x: 600
 ```
 
 ### Eligible properties
 
 Hoisting can happen for a group of eligible properties that the user specifies. Other properties are then discarded.
+
+### Values
+
+Hoisting can happen on values too. In this case, a property is created with the plural type name of the value, which is then referenced.
+
+```yaml
+layout:
+  colors:
+    blue: blue
+    white: white
+    red: red
+  children:
+    - id: post
+      x: 0
+      y: 0
+      width: 300
+      height: 300
+      background: ${colors.blue}
+    - id: post
+      x: 300
+      y: 0
+      width: 300
+      height: 300
+      background: ${colors.white}
+    - id: post
+      x: 600
+      y: 0
+      width: 300
+      height: 300
+      background: ${colors.red}
+```
 
 ### Scopes
 
