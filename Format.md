@@ -21,3 +21,82 @@ In `vil` styles are associated with an element.
 A design organizes *shapes* in a tree where nodes are *layers* and leafs are *shapes*. Those *shapes* have position and transformations applied to them.
 
 In `vil` a layout is simply a tree of elements. *Layers* are a special kind of elements called **containers**.
+
+## Composition
+
+## Hoisting
+
+On of the main goal of `vil` is to be able to `dedup` **elements**, **styles** and **layouts** for further processing as code generation or conversion for example.
+
+`vil` uses **hoisting** for that. Hoisting regroup common properties higher in the layout tree and **reference** them. Those groups of properties are called **symbols**.
+
+Let's take the following example:
+
+```yaml
+layout:
+  children:
+    - id: post
+      x: 0
+      y: 0
+      width: 300
+      height: 300
+      background: blue
+    - id: post
+      x: 300
+      y: 0
+      width: 300
+      height: 300
+      background: white
+    - id: post
+      x: 600
+      y: 0
+      width: 300
+      height: 300
+      background: red
+```
+
+Hoisting creates a special property **symbols** that regroup common properties. **Symbols** are elements that can be referenced elsewhere down in the tree:
+
+```yaml
+posts:
+  symbols:
+    post:
+      y: 0
+      width: 300
+      height: 300
+  children:
+    - ref: post
+      x: 0
+      background: blue
+    - ref: post
+      x: 300
+      background: white
+    - ref: post
+      x: 600
+      background: red
+```
+
+Hoisting can also create **symbols variants** which allow to hoist properties with different values and create variants of the symbols:
+
+```yaml
+posts:
+  symbols:
+    post:
+      y: 0
+      width: 300
+      height: 300
+      variants:
+        blue:
+          background: blue
+        white:
+          background: white
+        red:
+          background: red
+  children:
+    - ref: post:blue
+      x: 0
+    - ref: post:white
+      x: 300
+    - ref: post:red
+      x: 600
+```
