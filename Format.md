@@ -48,21 +48,21 @@ Let's take the following example:
 ```yaml
 layout:
   children:
-    - name: post
+    post:
       type: rect
       x: 0
       y: 0
       width: 300
       height: 300
       background: blue
-    - name: post
+    post:
       type: rect
       x: 300
       y: 0
       width: 300
       height: 300
       background: white
-    - name: post
+    post:
       type: rect
       x: 600
       y: 0
@@ -82,13 +82,13 @@ posts:
       width: 300
       height: 300
   children:
-    - type: .post
+    post:
       x: 0
       background: blue
-    - type: .post
+    post:
       x: 300
       background: white
-    - type: .post
+    post:
       x: 600
       background: red
 ```
@@ -112,11 +112,11 @@ posts:
         red:
           background: red
   children:
-    - type: .post.blue
+    post/blue:
       x: 0
-    - type: .post.white
+    post/white:
       x: 300
-    - type: .post.red
+    post/red:
       x: 600
 ```
 
@@ -135,19 +135,19 @@ layout:
     white: white
     red: red
   children:
-    - id: post
+    post:
       x: 0
       y: 0
       width: 300
       height: 300
       background: ${colors.blue}
-    - id: post
+    post:
       x: 300
       y: 0
       width: 300
       height: 300
       background: ${colors.white}
-    - id: post
+    post:
       x: 600
       y: 0
       width: 300
