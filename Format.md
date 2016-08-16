@@ -119,3 +119,11 @@ posts:
 ### Eligible properties
 
 Hoisting can happen for a group of eligible properties that the user specifies. Other properties are then discarded.
+
+### Scopes
+
+Scopes can be defined in order to limit hoisting to a given *element*.
+
+## Flattening
+
+`vil` allows to flatten a hierarchy of elements into one. It can be useful for `svg`s or to merge several elements into one.
