@@ -76,6 +76,8 @@ posts:
       background: red
 ```
 
+### Variants
+
 Hoisting can also create **symbols variants** which allow to hoist properties with different values and create variants of the symbols:
 
 ```yaml
@@ -100,3 +102,7 @@ posts:
     - ref: post:red
       x: 600
 ```
+
+### Eligible properties
+
+Hoisting can happen for a group of eligible properties that the user specifies. Other properties are then discarded.
